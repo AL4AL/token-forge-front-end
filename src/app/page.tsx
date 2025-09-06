@@ -1,102 +1,78 @@
-import Image from "next/image";
+import Image from 'next/image';
 
 export default function Home() {
+  const isCorrectNetwork = false;
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className={'text-sm p-2'}>
+      <header className={'flex flex-row justify-between items-center h-16'}>
+        <div className={'flex-1'}>
+          <Image
+            className={'h-12 w-auto'}
+            src={'/nft-logo-sample.png'}
+            alt={'logo'}
+            width={150}
+            height={150}
+          />
+        </div>
+        <h1 className={'flex-1 text-center font-bold hidden sm:inline-block'}>NFT Hub</h1>
+        <div className={'flex-1 flex justify-end'}>
+          <button className={'btn btn-secondary rounded-sm btn-sm'}>Connect wallet</button>
+        </div>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {!isCorrectNetwork ? (
+        <div className={'card shadow-sm bg-error-content'}>
+          <div className="card-body p-3">
+            <p>You are connected to the wrong network. Please switch to Taiko Hekla.</p>
+            <button
+              className="mt-2 bg-red-700 text-white px-4 py-2 rounded-lg"
+            >
+              Switch Network
+            </button>
+          </div>
+        </div>
+      ) : ''}
+      <hr className={'text-gray-600 my-5 mx-3'}/>
+      <main className={'mt-2'}>
+        <div className={'flex flex-row flex-nowrap justify-between mt-4 mx-2 items-center'}>
+          <h2 className={'text-lg font-bold'}>Top Collection</h2>
+          <button className={'btn btn-primary rounded-sm'}>Mint</button>
+        </div>
+        <div className="flex flex-wrap justify-center gap-4 mt-6 px-2">
+          {Array.from({ length: 12 }, (_, index) => (
+            <div key={index} className="card w-64 bg-base-100 shadow-sm shadow-gray-700">
+              <div className="px-4 pt-4">
+                <div className="w-full h-48 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">NFT #{index + 1}</span>
+                </div>
+              </div>
+              <div className="card-body p-4">
+                <h3 className="card-title">
+                  NFT, Rarity level: {index + 1}
+                </h3>
+                <p className="text-sm text-base-content/70">
+                  {index === 11 ? (
+                    <>Ultimate level of rarity 🔥</>
+                  ) : (
+                    <>This is a level {index+1} rarity that you can upgrade to next level if you have two of them.</>
+                  )}
+
+                </p>
+                <div className="flex justify-between items-center mt-2">
+                  <div className="text-sm">
+                    <span className="text-base-content/60">Balance:</span>
+                    <span className="font-bold ml-1">0</span>
+                  </div>
+                </div>
+                <button className={'btn btn-primary rounded-sm'}>Upgrade</button>
+              </div>
+            </div>
+          ))}
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      <hr className={'text-gray-600 my-5 mx-3'}/>
+      <footer>
+        {/*TODO*/}
       </footer>
     </div>
   );
