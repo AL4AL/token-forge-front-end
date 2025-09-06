@@ -8,7 +8,7 @@ export default function Home() {
         <div className={'flex-1'}>
           <Image
             className={'h-12 w-auto'}
-            src={'/nft-logo-sample.png'}
+            src={'/intraverse_marchio.png'}
             alt={'logo'}
             width={150}
             height={150}
