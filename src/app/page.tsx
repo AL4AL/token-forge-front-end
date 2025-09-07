@@ -34,9 +34,23 @@ export default function Home() {
       ) : ''}
       <hr className={'text-gray-600 my-5 mx-3'}/>
       <main className={'mt-2'}>
-        <div className={'flex flex-row flex-nowrap justify-between mt-4 mx-2 items-center'}>
-          <h2 className={'text-lg font-bold'}>Top Collection</h2>
-          <button className={'btn btn-primary rounded-sm'}>Mint</button>
+        <div className="flex flex-row flex-nowrap justify-between mt-4 mx-2 items-center">
+          <div>
+            <h2 className="text-lg font-bold">Top Collection</h2>
+            <div className="text-xs text-base-content/60">Mint & manage tokens on this page</div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {/* Inventory widget bar */}
+            <div className="hidden sm:flex items-center gap-3 text-xs text-base-content/70 mr-4">
+              <div>Total owned: <span className="font-semibold ml-1">5</span></div>
+              <div>Upgradable: <span className="font-semibold ml-1">2</span></div>
+            </div>
+
+            <button className="btn btn-primary rounded-sm">
+              Mint
+            </button>
+          </div>
         </div>
         <div className="flex flex-wrap justify-center gap-4 mt-6 px-2">
           {Array.from({ length: 12 }, (_, index) => (
@@ -72,8 +86,17 @@ export default function Home() {
       </main>
       <hr className={'text-gray-600 my-5 mx-3'}/>
       <footer>
-        {/*TODO*/}
       </footer>
+      <footer className="mt-8 py-4 border-t border-gray-600 text-center text-xs text-gray-500">
+        <a
+          href="/analytics"
+          className="link link-primary hover:underline font-medium"
+        >
+          View Analytics →
+        </a>
+        <p className="mt-2">© {new Date().getFullYear()} Intraverse NFT Hub</p>
+      </footer>
+
     </div>
   );
 }
