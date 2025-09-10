@@ -1,102 +1,76 @@
-import Image from 'next/image';
+'use client';
+
+import '@rainbow-me/rainbowkit/styles.css';
+import { WagmiProvider } from 'wagmi';
+import wagmiConfig from '@/lib/wagmiConfig';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { darkTheme, DisclaimerComponent, RainbowKitProvider } from '@rainbow-me/rainbowkit';
+import Header from '@/components/Header';
+import NetworkBanner from '@/components/NetworkBanner';
+import MintButton from '@/components/MintButton';
+import NFTGrid from '@/components/NFTGrid';
+import Link from 'next/link';
+import MintStatusWidget from '@/components/MintStatusWidget';
+
+// Putting it outside component so gets instantiated once, only on module level
+const queryClient = new QueryClient();
+
+const Disclaimer: DisclaimerComponent = ({ Text, Link }) => (
+  <Text>
+    You should already have <Link href={'https://metamask.io/download'}>MetaMask extension</Link> installed on your browser.
+  </Text>
+);
 
 export default function Home() {
-  const isCorrectNetwork = false;
   return (
-    <div className={'text-sm p-2'}>
-      <header className={'flex flex-row justify-between items-center h-16'}>
-        <div className={'flex-1'}>
-          <Image
-            className={'h-12 w-auto'}
-            src={'/intraverse_marchio.png'}
-            alt={'logo'}
-            width={150}
-            height={150}
-          />
-        </div>
-        <h1 className={'flex-1 text-center font-bold hidden sm:inline-block'}>NFT Hub</h1>
-        <div className={'flex-1 flex justify-end'}>
-          <button className={'btn btn-secondary rounded-sm btn-sm'}>Connect wallet</button>
-        </div>
-      </header>
+    <WagmiProvider config={wagmiConfig}>
+      <QueryClientProvider client={queryClient}>
+        <RainbowKitProvider
+          modalSize="compact"
+          theme={darkTheme({
+            accentColor: 'var(--color-primary)',
+            accentColorForeground: 'white',
+            borderRadius: 'small',
+          })}
+          appInfo={{ disclaimer: Disclaimer }}>
 
-      {!isCorrectNetwork ? (
-        <div className={'card shadow-sm bg-error-content'}>
-          <div className="card-body p-3">
-            <p>You are connected to the wrong network. Please switch to Taiko Hekla.</p>
-            <button
-              className="mt-2 bg-red-700 text-white px-4 py-2 rounded-lg"
-            >
-              Switch Network
-            </button>
-          </div>
-        </div>
-      ) : ''}
-      <hr className={'text-gray-600 my-5 mx-3'}/>
-      <main className={'mt-2'}>
-        <div className="flex flex-row flex-nowrap justify-between mt-4 mx-2 items-center">
-          <div>
-            <h2 className="text-lg font-bold">Top Collection</h2>
-            <div className="text-xs text-base-content/60">Mint & manage tokens on this page</div>
-          </div>
+          <div className={'text-sm md:text-base p-2'}>
+            <header className={'flex flex-row justify-between items-center h-16'}>
+              <Header />
+            </header>
 
-          <div className="flex items-center gap-3">
-            {/* Inventory widget bar */}
-            <div className="hidden sm:flex items-center gap-3 text-xs text-base-content/70 mr-4">
-              <div>Total owned: <span className="font-semibold ml-1">5</span></div>
-              <div>Upgradable: <span className="font-semibold ml-1">2</span></div>
-            </div>
+            <NetworkBanner />
 
-            <button className="btn btn-primary rounded-sm">
-              Mint
-            </button>
-          </div>
-        </div>
-        <div className="flex flex-wrap justify-center gap-4 mt-6 px-2">
-          {Array.from({ length: 12 }, (_, index) => (
-            <div key={index} className="card w-64 bg-base-100 shadow-sm shadow-gray-700">
-              <div className="px-4 pt-4">
-                <div className="w-full h-48 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">NFT #{index + 1}</span>
+            <hr className={'text-gray-600 my-5 mx-3'}/>
+            <main className={'mt-2'}>
+              <div className="flex flex-row flex-nowrap justify-between mt-4 mx-2 items-center">
+                <div className="me-1">
+                  <h2 className="text-lg font-bold">Top Collection</h2>
+                  <div className="text-xs text-base-content/60">Mint & manage tokens, Start by clicking Mint button</div>
                 </div>
-              </div>
-              <div className="card-body p-4">
-                <h3 className="card-title">
-                  NFT, Rarity level: {index + 1}
-                </h3>
-                <p className="text-sm text-base-content/70">
-                  {index === 11 ? (
-                    <>Ultimate level of rarity 🔥</>
-                  ) : (
-                    <>This is a level {index+1} rarity that you can upgrade to next level if you have two of them.</>
-                  )}
 
-                </p>
-                <div className="flex justify-between items-center mt-2">
-                  <div className="text-sm">
-                    <span className="text-base-content/60">Balance:</span>
-                    <span className="font-bold ml-1">0</span>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <MintStatusWidget className="hidden sm:flex mr-4" />
+                  <MintButton />
                 </div>
-                <button className={'btn btn-primary rounded-sm'}>Upgrade</button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </main>
-      <hr className={'text-gray-600 my-5 mx-3'}/>
-      <footer>
-      </footer>
-      <footer className="mt-8 py-4 border-t border-gray-600 text-center text-xs text-gray-500">
-        <a
-          href="/analytics"
-          className="link link-primary hover:underline font-medium"
-        >
-          View Analytics →
-        </a>
-        <p className="mt-2">© {new Date().getFullYear()} Intraverse NFT Hub</p>
-      </footer>
 
-    </div>
+              </div>
+              <MintStatusWidget className="sm:hidden text-xs mx-2 mt-4" />
+              <NFTGrid className={'mt-6'} />
+            </main>
+            <hr className={'text-gray-600 my-5 mx-3'}/>
+            <footer className="mt-8 py-4 border-t border-gray-600 text-center text-xs text-gray-500">
+              <Link
+                href="/analytics"
+                className="link link-primary hover:underline font-medium"
+              >
+                View Analytics →
+              </Link>
+              <p className="mt-2">© {new Date().getFullYear()} Intraverse NFT Hub</p>
+            </footer>
+          </div>
+        </RainbowKitProvider>
+      </QueryClientProvider>
+    </WagmiProvider>
   );
 }
