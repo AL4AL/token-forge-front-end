@@ -1,80 +1,44 @@
 'use client';
 
-import { useAccount, useReadContract, useWaitForTransactionReceipt, useWriteContract } from 'wagmi';
+import { useAccount, useReadContract, useWriteContract } from 'wagmi';
 import ABI from '@/../public/ABI.json';
 import { CONTRACT_ADDRESS } from '@/lib/wagmiConfig';
-import { burnCountConfig, mintCountConfig, rarityBalancesConfig } from '@/lib/contractReads';
-import toast from 'react-hot-toast';
-import { readContractQueryKey } from '@wagmi/core/query';
+import { rarityBalancesConfig } from '@/lib/contractReads';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { normalizeBalancesBatch } from '@/lib/mintUtils';
+import { useTransactionManager } from '@/lib/hooks/useTransactionManager';
 
 const TOTAL_RARITY_COUNT = 12;
-
-function normalizeBalancesBatch (balancesData: unknown): number[] {
-  return Array.isArray(balancesData) && balancesData.length === TOTAL_RARITY_COUNT
-    ? Array.from({ length: TOTAL_RARITY_COUNT }, (_, index) => {
-      if (typeof balancesData[index] === 'bigint') {
-        return Number(balancesData[index]);
-      }
-      return 0;
-    })
-    : new Array(TOTAL_RARITY_COUNT).fill(0);
-}
 
 export default function NFTGrid ({ className }: { className?: string }) {
   const { address } = useAccount();
   const { writeContractAsync } = useWriteContract();
   const queryClient = useQueryClient();
-  const [pendingTxHash, setPendingTxHash] = useState<`0x${string}` | undefined>();
-  const { isSuccess: isUpgradeConfirmed } = useWaitForTransactionReceipt({
-    hash: pendingTxHash,
-  });
 
+  const txManager = useTransactionManager(
+    queryClient,
+    address,
+    {
+      loading: undefined,
+      success: 'Congratulations, Your upgrade was successful! 🎊',
+      error: undefined
+    }
+  );
   // TODO: Handle read failure retry
   const { data: balancesData, isLoading: balancesLoading } = useReadContract(
     address ? rarityBalancesConfig(address) : undefined,
   );
-  useEffect(() => {
-    if (isUpgradeConfirmed && pendingTxHash) {
-      toast.success(`Congratulations, Your upgrade was successful! 🎊`, { id: pendingTxHash });
-
-      // Invalidate queries after confirmation
-      queryClient.invalidateQueries({
-        queryKey: readContractQueryKey(rarityBalancesConfig(address!)),
-      });
-      queryClient.invalidateQueries({
-        queryKey: readContractQueryKey(mintCountConfig(address!)),
-      });
-      queryClient.invalidateQueries({
-        queryKey: readContractQueryKey(burnCountConfig(address!)),
-      });
-    }
-  }, [isUpgradeConfirmed, pendingTxHash, queryClient, address]);
-
-  const balances: number[] = normalizeBalancesBatch(balancesData);
+  const balances: number[] = normalizeBalancesBatch(balancesData, TOTAL_RARITY_COUNT);
 
   const upgradeTo = async (tokenId: number) => {
     // TODO handle invalid cases
     if (!address) return;
-    const toastId = toast.loading('Submitting mint transaction...');
-
-    try {
-      const hash = await writeContractAsync({
-        abi: ABI,
-        address: CONTRACT_ADDRESS,
-        functionName: 'upgradeTokenTo',
-        args: [tokenId],
-      });
-      setPendingTxHash(hash);
-      toast.dismiss(toastId);
-      toast.loading('Waiting for confirmation...', { id: hash });
-      await queryClient.invalidateQueries({
-        queryKey: readContractQueryKey(rarityBalancesConfig(address)),
-      });
-    } catch (_) {
-      toast.error('Transaction failed', { id: toastId });
-    }
+    await txManager.handleTx(writeContractAsync({
+      abi: ABI,
+      address: CONTRACT_ADDRESS,
+      functionName: 'upgradeTokenTo',
+      args: [tokenId],
+    }));
   };
   return (
     <div className={`flex flex-wrap justify-center gap-4 px-2 ${className}`}>
