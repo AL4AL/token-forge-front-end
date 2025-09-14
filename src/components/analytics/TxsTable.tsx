@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { format } from 'date-fns';
+import { formatDate, truncateHash, getMethodTitle } from '@/lib/analyticsUtils';
+
 
 type Tx = {
   hash: string;
@@ -18,14 +19,6 @@ type Tx = {
 const PAGE_SIZE = 10;
 const EXPLORER_BASE_URL = "https://hekla.taikoexplorer.com/tx/";
 const RECENT_TSX_KEY = 'recent-txs';
-
-function getMethodTitle(method: string | undefined): string {
-  switch (method) {
-    case 'mint': return 'Mint';
-    case 'upgradeTokenTo': return 'Upgrade token';
-    default: return 'Transfer';
-  }
-}
 
 export default function RecentTransactionsTable({ ANALYTICS_BASE_URL }: { ANALYTICS_BASE_URL: string }) {
   const [offset, setOffset] = useState(0);
@@ -70,14 +63,6 @@ export default function RecentTransactionsTable({ ANALYTICS_BASE_URL }: { ANALYT
 
   const loadMore = () => {
     setOffset(prev => prev + PAGE_SIZE);
-  };
-
-  const formatDate = (timestamp: number): string => {
-    return format(new Date(timestamp * 1000), 'MMM d, yyyy h:mm a');
-  };
-
-  const truncateHash = (hash: string) => {
-    return `${hash.slice(0, 6)}...${hash.slice(-4)}`;
   };
 
   return (

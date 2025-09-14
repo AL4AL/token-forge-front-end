@@ -1,6 +1,6 @@
 {
   "name": "token-forge",
-  "author": "https://github.com/AL4AL",
+  "author": "AL4AL",
   "engines": {
     "node": "20.18.0"
   },
