@@ -44,13 +44,17 @@ export default async function Page() {
           <div className="card bg-base-100 shadow-sm">
             <div className="card-body p-4">
               <h2 className="text-xs text-gray-500">Total Gas Used</h2>
-              <p className="text-xl font-bold">{summary ? summary.totalGasUsed : 'Failed to load'}</p>
+              <p className="text-xl font-bold">
+                {summary ? summary.totalGasUsed.toLocaleString() : 'Failed to load'}
+              </p>
             </div>
           </div>
           <div className="card bg-base-100 shadow-sm">
             <div className="card-body p-4">
               <h2 className="text-xs text-gray-500">Total Gas Cost</h2>
-              <p className="text-xl font-bold">{summary ? summary.totalGasCost : 'Failed to load'}</p>
+              <p className="text-xl font-bold">
+                {summary ? (summary.totalGasCost / 1e18).toLocaleString(undefined, { maximumFractionDigits: 6 }) + ' ETH' : 'Failed to load'}
+              </p>
             </div>
           </div>
         </div>
