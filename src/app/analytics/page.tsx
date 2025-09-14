@@ -11,7 +11,10 @@ interface AnalyticsSummary {
 }
 
 export default async function Page() {
-  const summary: AnalyticsSummary | undefined = await fetch((new URL('api/analytics/summary', ANALYTICS_BASE_URL)).toString())
+  const summary: AnalyticsSummary | undefined = await fetch(
+    (new URL('api/analytics/summary', ANALYTICS_BASE_URL)).toString(),
+    { cache: 'no-store' }
+  )
     .then((res) => res.json(), () => undefined);
   return (
     <div className="text-sm p-2">
