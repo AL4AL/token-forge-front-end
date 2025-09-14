@@ -9,7 +9,7 @@ export function getMethodTitle(method: string | undefined): string {
   }
 }
 
-export function formatDate(timestamp: number, timezone: string | undefined): string {
+export function formatDate(timestamp: number, timezone?: string | undefined): string {
   return format(new Date(timestamp * 1000), 'MMM d, yyyy h:mm a', timezone ? {in: tz('UTC')} : undefined);
 }
 

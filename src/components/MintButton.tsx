@@ -22,7 +22,7 @@ export default function MintButton ({ className }: MintButtonProps) {
     refetchBurnCount,
     isWalletReadyToGo,
     isRefetchMintCountError,
-    isRefetchBurnCountError
+    isRefetchBurnCountError,
   } = useMintStatus();
   const queryClient = useQueryClient();
   const [isTransactionPending, setIsTransactionPending] = useState<boolean>(false);
@@ -33,13 +33,13 @@ export default function MintButton ({ className }: MintButtonProps) {
     {
       loading: undefined,
       success: '#1 Rarity token minted!',
-      error: undefined
-    }
+      error: undefined,
+    },
   );
 
   useEffect(() => {
     if (isRefetchMintCountError || isRefetchBurnCountError) {
-      toast.error('Getting latest mint and balance information failed', {id: 'refetch-counts-error'});
+      toast.error('Getting latest mint and balance information failed', { id: 'refetch-counts-error' });
     }
   }, [isRefetchMintCountError, isRefetchBurnCountError]);
 
