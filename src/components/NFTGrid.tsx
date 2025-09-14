@@ -10,6 +10,7 @@ import { useTransactionManager } from '@/lib/hooks/useTransactionManager';
 
 const TOTAL_RARITY_COUNT = 12;
 
+// TODO: Make sure of memoization manually or by compiler automatically
 export default function NFTGrid ({ className }: { className?: string }) {
   const { address } = useAccount();
   const { writeContractAsync } = useWriteContract();

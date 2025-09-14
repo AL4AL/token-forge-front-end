@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
+import Providers from '@/app/Providers';
+import '@rainbow-me/rainbowkit/styles.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -28,7 +30,9 @@ export default function RootLayout ({
     <body
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-    {children}
+    <Providers>
+      {children}
+    </Providers>
     <Toaster
       toastOptions={{
         success: {
