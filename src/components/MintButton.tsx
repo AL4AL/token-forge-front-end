@@ -46,7 +46,7 @@ export default function MintButton ({ className }: MintButtonProps) {
   const doMint = async () => {
     setIsTransactionPending(true);
     if (!isWalletReadyToGo()) {
-      toast.error('Please connect your wallet using \'Connect Wallet\' button', {
+      toast.error('Please connect your wallet using \'Connect Wallet\' button and switch to Takio Hekla network.', {
         icon: 'ℹ️',
         style: {
           backgroundColor: 'var(--color-info-content)',
