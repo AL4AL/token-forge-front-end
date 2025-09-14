@@ -93,11 +93,11 @@ export default function RecentTransactionsTable({ ANALYTICS_BASE_URL }: { ANALYT
                   </a>
                 </td>
                 <td>
-                  <span className="badge badge-outline badge-sm">
+                  <span className="badge badge-outline badge-sm text-nowrap">
                     {getMethodTitle(tx.method)}
                   </span>
                 </td>
-                <td className="text-gray-300 min-w-[120px]">
+                <td className="text-gray-300 text-nowrap">
                   {formatDate(tx.timestamp)}
                 </td>
                 <td className="font-mono text-gray-300">
