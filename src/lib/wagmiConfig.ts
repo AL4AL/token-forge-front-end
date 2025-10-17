@@ -16,7 +16,7 @@ const connectors = connectorsForWallets(
     },
   ],
   {
-    appName: 'Intraverse NFT Hub',
+    appName: 'NFT Hub',
     projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_ID!,
   }
 );

@@ -9,7 +9,7 @@ export default function Header () {
       <div className={'flex-1'}>
         <Image
           className={'h-12 w-auto'}
-          src={'/intraverse_marchio.png'}
+          src={'/token-forge-logo.png'}
           alt={'logo'}
           width={150}
           height={150}

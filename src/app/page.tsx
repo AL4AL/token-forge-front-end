@@ -42,7 +42,7 @@ export default function Home() {
         >
           View Analytics →
         </Link>
-        <p className="mt-2">© {new Date().getFullYear()} Intraverse NFT Hub</p>
+        <p className="mt-2">© {new Date().getFullYear()} NFT Hub</p>
       </footer>
     </div>
   );

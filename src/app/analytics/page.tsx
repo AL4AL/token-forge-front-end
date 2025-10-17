@@ -62,7 +62,7 @@ export default async function Page() {
         <TxsTable ANALYTICS_BASE_URL={ANALYTICS_BASE_URL} />
       </main>
       <footer className="mt-6 text-center text-xs text-gray-500">
-        Powered by Intraverse ✨
+        Powered by AL4AL ✨
       </footer>
     </div>
   );

@@ -2,6 +2,8 @@
 
 Token Forge is a Next.js web application for buying NFTs and visualizing analytics.
 
+👉 **Live Demo:** 1. [Home page!](<https://token-forge-phi.vercel.app>) , 2. [Analytics page.](<https://token-forge-phi.vercel.app/analytics>) 
+
 ## Requirements
 
 - Set `NEXT_PUBLIC_WALLETCONNECT_ID` in your environment (via `.env` file or process).
